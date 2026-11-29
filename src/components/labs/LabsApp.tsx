@@ -247,7 +247,7 @@ export const LabsApp: React.FC = () => {
               className="mb-8"
             />
 
-            <p className="text-base sm:text-lg text-[#3a3a3a] font-light leading-relaxed mb-8 bg-[#F6F6F6]/85 backdrop-blur-[2px] rounded-xl p-3 -mx-3">
+            <p className="text-base sm:text-lg text-[#3a3a3a] font-light leading-relaxed mb-8 bg-[#EAEBE4]/85 backdrop-blur-[2px] rounded-xl p-3 -mx-3">
               alicari labs reúne los desarrollos propios que construyo como{' '}
               <strong className="font-medium text-[#010101]">AI Software Engineer</strong>, respaldado
               por mi base en{' '}
@@ -256,7 +256,7 @@ export const LabsApp: React.FC = () => {
               de producto, automatización e interfaces claras sin fricción.
             </p>
 
-            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 gap-x-5 pt-5 border-t border-[#dedbd3] bg-[#F6F6F6]/85 backdrop-blur-[2px] rounded-xl p-3 -mx-3">
+            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 gap-x-5 pt-5 border-t border-[#d4d5cd] bg-[#EAEBE4]/85 backdrop-blur-[2px] rounded-xl p-3 -mx-3">
               <div>
                 <dt className="text-[10px] uppercase tracking-[0.12em] text-[#78756e] mb-1">Perfil</dt>
                 <dd className="text-xs sm:text-sm font-medium text-[#010101] m-0">AI Engineer + UX/UI</dd>

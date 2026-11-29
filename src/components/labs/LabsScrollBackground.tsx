@@ -166,7 +166,7 @@ export const LabsScrollBackground: React.FC = () => {
     <>
       <div
         aria-hidden="true"
-        className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#F6F6F6] flex items-center justify-center lg:justify-end lg:pr-4 xl:pr-8"
+        className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#EAEBE4] flex items-center justify-center lg:justify-end lg:pr-4 xl:pr-8"
       >
         <video
           ref={videoRef}
@@ -176,7 +176,7 @@ export const LabsScrollBackground: React.FC = () => {
           preload="auto"
           disablePictureInPicture
           className={`labs-bg-video w-full max-w-none sm:w-[94%] lg:w-[62vw] lg:max-w-[920px] xl:w-[58vw] xl:max-w-[980px] lg:translate-x-[2%] h-auto object-contain object-right select-none transition-opacity duration-500 ${
-            isReady ? 'opacity-80 sm:opacity-85 lg:opacity-95' : 'opacity-0'
+            isReady ? 'opacity-90 sm:opacity-95 lg:opacity-100' : 'opacity-0'
           }`}
           style={{
             WebkitMaskImage:
@@ -189,7 +189,7 @@ export const LabsScrollBackground: React.FC = () => {
         {/* Velo sutil hacia la izquierda para mantener lectura cómoda del contenido editorial */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-[44%] lg:w-[46%] bg-gradient-to-r from-[#F6F6F6]/90 via-[#F6F6F6]/55 to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 w-[44%] lg:w-[46%] bg-gradient-to-r from-[#EAEBE4]/92 via-[#EAEBE4]/55 to-transparent"
         />
       </div>
 
@@ -197,7 +197,7 @@ export const LabsScrollBackground: React.FC = () => {
       <div
         role="region"
         aria-label="Control paso a paso del video de fondo"
-        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 md:hidden flex items-center gap-1.5 rounded-full bg-[#F6F6F6]/95 backdrop-blur-md border border-[#dedbd3] px-1.5 py-1 shadow-[0_8px_28px_rgba(0,0,0,0.12)]"
+        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 md:hidden flex items-center gap-1.5 rounded-full bg-[#EAEBE4]/95 backdrop-blur-md border border-[#d4d5cd] px-1.5 py-1 shadow-[0_8px_28px_rgba(0,0,0,0.12)]"
       >
         <button
           type="button"
