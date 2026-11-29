@@ -10,6 +10,7 @@ interface DotRevealHeadlineProps {
   lines: DotRevealLineSpec[];
   accessibleHeading: string;
   className?: string;
+  theme?: 'light' | 'dark';
 }
 
 interface SampledDot {
@@ -68,7 +69,9 @@ export const DotRevealHeadline: React.FC<DotRevealHeadlineProps> = ({
   lines,
   accessibleHeading,
   className = '',
+  theme = 'light',
 }) => {
+  const isDark = theme === 'dark';
   const sectionRef = useRef<HTMLDivElement | null>(null);
   const liveSpanRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const canvasRefs = useRef<(HTMLCanvasElement | null)[]>([]);
@@ -603,7 +606,13 @@ export const DotRevealHeadline: React.FC<DotRevealHeadlineProps> = ({
                 }}
                 aria-hidden="true"
                 className={`pointer-events-none select-none absolute inset-0 font-anton tracking-[0.01em] whitespace-nowrap ${
-                  line.accent ? 'text-[#cc0000]' : 'text-[#010101]'
+                  line.accent
+                    ? isDark
+                      ? 'text-[#e52222]'
+                      : 'text-[#cc0000]'
+                    : isDark
+                      ? 'text-[#f6f6f6]'
+                      : 'text-[#010101]'
                 }`}
                 style={{
                   fontSize: 'clamp(3.25rem, 11vw, 7.75rem)',
@@ -621,7 +630,13 @@ export const DotRevealHeadline: React.FC<DotRevealHeadlineProps> = ({
                 }}
                 aria-hidden="true"
                 className={`relative block font-anton tracking-[0.01em] whitespace-nowrap select-text ${
-                  line.accent ? 'text-[#cc0000]' : 'text-[#010101]'
+                  line.accent
+                    ? isDark
+                      ? 'text-[#e52222]'
+                      : 'text-[#cc0000]'
+                    : isDark
+                      ? 'text-[#f6f6f6]'
+                      : 'text-[#010101]'
                 }`}
                 style={{
                   fontSize: 'clamp(3.25rem, 11vw, 7.75rem)',
@@ -653,14 +668,20 @@ export const DotRevealHeadline: React.FC<DotRevealHeadlineProps> = ({
       {/* Quiet rule + semantic external controls (44px min touch targets) */}
       {!reducedMotion && (
         <div
-          className="mt-6 pt-4 border-t border-[#e0ddd6] flex flex-wrap items-center gap-2"
+          className={`mt-6 pt-4 border-t flex flex-wrap items-center gap-2 ${
+            isDark ? 'border-white/15' : 'border-[#e0ddd6]'
+          }`}
           role="group"
           aria-label="Controles de animación del titular"
         >
           <button
             type="button"
             onClick={handleReplay}
-            className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg bg-white hover:bg-[#010101] text-[#010101] hover:text-white border border-[#dedbd3] hover:border-[#010101] text-[11px] font-medium uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#cc0000] focus-visible:ring-offset-2"
+            className={`min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg text-[11px] font-medium uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#cc0000] focus-visible:ring-offset-2 ${
+              isDark
+                ? 'bg-white/10 hover:bg-[#cc0000] text-[#f6f6f6] border border-white/15 hover:border-[#cc0000]'
+                : 'bg-white hover:bg-[#010101] text-[#010101] hover:text-white border border-[#dedbd3] hover:border-[#010101]'
+            }`}
             aria-label="Repetir animación tipográfica (tecla R)"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -671,7 +692,11 @@ export const DotRevealHeadline: React.FC<DotRevealHeadlineProps> = ({
             type="button"
             onClick={handleTogglePause}
             disabled={isComplete && !isPaused}
-            className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg bg-white hover:bg-[#010101] text-[#010101] hover:text-white border border-[#dedbd3] hover:border-[#010101] disabled:opacity-45 disabled:cursor-not-allowed text-[11px] font-medium uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#cc0000] focus-visible:ring-offset-2"
+            className={`min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg disabled:opacity-45 disabled:cursor-not-allowed text-[11px] font-medium uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#cc0000] focus-visible:ring-offset-2 ${
+              isDark
+                ? 'bg-white/10 hover:bg-[#cc0000] text-[#f6f6f6] border border-white/15 hover:border-[#cc0000]'
+                : 'bg-white hover:bg-[#010101] text-[#010101] hover:text-white border border-[#dedbd3] hover:border-[#010101]'
+            }`}
             aria-label={isPaused ? 'Reanudar animación' : 'Pausar animación'}
             aria-pressed={isPaused}
           >
@@ -691,7 +716,11 @@ export const DotRevealHeadline: React.FC<DotRevealHeadlineProps> = ({
           <button
             type="button"
             onClick={handleReset}
-            className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg bg-white hover:bg-[#010101] text-[#010101] hover:text-white border border-[#dedbd3] hover:border-[#010101] text-[11px] font-medium uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#cc0000] focus-visible:ring-offset-2"
+            className={`min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg text-[11px] font-medium uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#cc0000] focus-visible:ring-offset-2 ${
+              isDark
+                ? 'bg-white/10 hover:bg-[#cc0000] text-[#f6f6f6] border border-white/15 hover:border-[#cc0000]'
+                : 'bg-white hover:bg-[#010101] text-[#010101] hover:text-white border border-[#dedbd3] hover:border-[#010101]'
+            }`}
             aria-label="Mostrar titular completo inmediatamente"
           >
             <SkipForward className="w-3.5 h-3.5" aria-hidden="true" />

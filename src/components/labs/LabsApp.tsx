@@ -201,11 +201,11 @@ export const LabsApp: React.FC = () => {
 
       {/* ── Foreground Editorial Content (relative z-10) ───────────────── */}
       <main className="relative z-10">
-        {/* ── Editorial Header & Stipple-to-Solid DotReveal Headline ───── */}
+        {/* ── Editorial Header over Dark Opening Stage ───────────────── */}
         <header className="pt-16 pb-28 md:pt-24 md:pb-36 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
           <div className="max-w-2xl lg:max-w-[640px]">
-            <p className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.16em] text-[#666666] mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#cc0000]" aria-hidden="true" />
+            <p className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.16em] text-[#b8b5ae] mb-6">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#e52222]" aria-hidden="true" />
               <span>
                 <span className="lowercase">alicari labs</span>
                 <span className="uppercase"> · AI Software Engineer · Diseño Multimedia & UX/UI</span>
@@ -215,52 +215,53 @@ export const LabsApp: React.FC = () => {
             <DotRevealHeadline
               lines={LABS_HEADLINE_LINES}
               accessibleHeading="alicari labs — Desarrollos digitales diseñados y construidos de punta a punta."
+              theme="dark"
               className="mb-8"
             />
 
-            <p className="text-base sm:text-lg text-[#3a3a3a] font-light leading-relaxed mb-8 bg-[#F6F6F6]/80 backdrop-blur-[2px] rounded-xl p-3 -mx-3">
+            <p className="text-base sm:text-lg text-[#d6d3cc] font-light leading-relaxed mb-8 bg-[#101012]/72 backdrop-blur-[3px] border border-white/10 rounded-xl p-4 -mx-4">
               alicari labs reúne los desarrollos propios que construyo como{' '}
-              <strong className="font-medium text-[#010101]">AI Software Engineer</strong>, respaldado
+              <strong className="font-medium text-[#f6f6f6]">AI Software Engineer</strong>, respaldado
               por mi base en{' '}
-              <strong className="font-medium text-[#010101]">Diseño Multimedia y UX/UI</strong>. Cada
+              <strong className="font-medium text-[#f6f6f6]">Diseño Multimedia y UX/UI</strong>. Cada
               plataforma nace de un problema operativo concreto y se resuelve combinando arquitectura
               de producto, automatización e interfaces claras sin fricción.
             </p>
 
-            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 gap-x-5 pt-5 border-t border-[#dedbd3]/90 bg-[#F6F6F6]/75 backdrop-blur-[2px] rounded-xl p-3 -mx-3">
+            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 gap-x-5 pt-5 border-t border-white/15 bg-[#101012]/68 backdrop-blur-[3px] border border-white/10 rounded-xl p-4 -mx-4">
               <div>
-                <dt className="text-[10px] uppercase tracking-[0.12em] text-[#78756e] mb-1">Perfil</dt>
-                <dd className="text-xs sm:text-sm font-medium text-[#010101] m-0">AI Engineer + UX/UI</dd>
+                <dt className="text-[10px] uppercase tracking-[0.12em] text-[#9e9b93] mb-1">Perfil</dt>
+                <dd className="text-xs sm:text-sm font-medium text-[#f6f6f6] m-0">AI Engineer + UX/UI</dd>
               </div>
               <div>
-                <dt className="text-[10px] uppercase tracking-[0.12em] text-[#78756e] mb-1">Foco</dt>
-                <dd className="text-xs sm:text-sm font-medium text-[#010101] m-0">Desarrollos & IA</dd>
+                <dt className="text-[10px] uppercase tracking-[0.12em] text-[#9e9b93] mb-1">Foco</dt>
+                <dd className="text-xs sm:text-sm font-medium text-[#f6f6f6] m-0">Desarrollos & IA</dd>
               </div>
               <div>
-                <dt className="text-[10px] uppercase tracking-[0.12em] text-[#78756e] mb-1">Desarrollos</dt>
-                <dd className="text-xs sm:text-sm font-medium text-[#010101] m-0">3 en producción</dd>
+                <dt className="text-[10px] uppercase tracking-[0.12em] text-[#9e9b93] mb-1">Desarrollos</dt>
+                <dd className="text-xs sm:text-sm font-medium text-[#f6f6f6] m-0">3 en producción</dd>
               </div>
               <div>
-                <dt className="text-[10px] uppercase tracking-[0.12em] text-[#78756e] mb-1">Criterio</dt>
-                <dd className="text-xs sm:text-sm font-medium text-[#010101] m-0">Producto & UX</dd>
+                <dt className="text-[10px] uppercase tracking-[0.12em] text-[#9e9b93] mb-1">Criterio</dt>
+                <dd className="text-xs sm:text-sm font-medium text-[#f6f6f6] m-0">Producto & UX</dd>
               </div>
             </dl>
           </div>
         </header>
 
-        {/* ── Systems Showcase (Airy Left-Anchored Editorial Runway) ───── */}
+        {/* ── Systems Showcase (High-Contrast Frosted Editorial Cards) ── */}
         <section
           aria-label="Desarrollos en alicari labs"
           className="py-24 md:py-32 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto"
         >
-          <div className="max-w-xl lg:max-w-[580px] mb-20 md:mb-24 bg-[#F6F6F6]/80 backdrop-blur-[2px] rounded-xl p-3 -mx-3">
-            <p className="text-[11px] uppercase tracking-[0.16em] text-[#8a8a8a] m-0 mb-2">
+          <div className="max-w-xl lg:max-w-[580px] mb-20 md:mb-24 bg-[#F6F6F6]/94 backdrop-blur-md border border-[#dedbd3] rounded-2xl p-5 sm:p-6 shadow-[0_12px_36px_rgba(0,0,0,0.12)]">
+            <p className="text-[11px] uppercase tracking-[0.16em] text-[#6e6b64] m-0 mb-2">
               01 — 03 · Desarrollos Propios
             </p>
             <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-[#010101] m-0">
               Desarrollos en alicari labs
             </h2>
-            <p className="text-sm text-[#555555] font-light mt-2 m-0 leading-relaxed">
+            <p className="text-sm text-[#4a4a4a] font-light mt-2 m-0 leading-relaxed">
               Arquitectura, flujos operativos, automatización y experiencia de usuario aplicada a problemas reales.
             </p>
           </div>
@@ -269,7 +270,7 @@ export const LabsApp: React.FC = () => {
             {LAB_SYSTEMS.map((system) => (
               <article
                 key={system.id}
-                className="bg-[#F6F6F6]/82 hover:bg-white/92 backdrop-blur-[3px] rounded-2xl border border-[#dedbd3]/90 hover:border-[#cfccc4] p-6 sm:p-7 transition-all duration-300 shadow-[0_6px_28px_rgba(1,1,1,0.03)] hover:shadow-[0_14px_38px_rgba(1,1,1,0.06)]"
+                className="bg-[#F6F6F6]/94 hover:bg-white/98 backdrop-blur-md rounded-2xl border border-[#dedbd3] hover:border-[#cfccc4] p-6 sm:p-7 transition-all duration-300 shadow-[0_14px_40px_rgba(0,0,0,0.12)] hover:shadow-[0_18px_48px_rgba(0,0,0,0.16)]"
               >
                 {/* Top Bar: Official Logo + Index */}
                 <div className="flex items-center justify-between gap-4 pb-5 mb-5 border-b border-[#e5e2dc]">
