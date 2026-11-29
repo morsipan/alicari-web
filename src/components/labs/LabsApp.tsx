@@ -229,11 +229,11 @@ export const LabsApp: React.FC = () => {
 
       {/* ── Foreground Editorial Content (relative z-10) ───────────────── */}
       <main className="relative z-10">
-        {/* ── Editorial Header over Dark Opening Stage ───────────────── */}
+        {/* ── Editorial Header over Light Canvas ─────────────────────── */}
         <header className="pt-16 pb-28 md:pt-24 md:pb-36 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
-          <div className="max-w-2xl lg:max-w-[640px]">
-            <p className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.16em] text-[#b8b5ae] mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#e52222]" aria-hidden="true" />
+          <div className="max-w-2xl lg:max-w-[580px]">
+            <p className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.16em] text-[#555555] mb-6">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#cc0000]" aria-hidden="true" />
               <span>
                 <span className="lowercase">alicari labs</span>
                 <span className="uppercase"> · AI Software Engineer · Diseño Multimedia & UX/UI</span>
@@ -243,35 +243,35 @@ export const LabsApp: React.FC = () => {
             <DotRevealHeadline
               lines={LABS_HEADLINE_LINES}
               accessibleHeading="alicari labs — Desarrollos digitales diseñados y construidos de punta a punta."
-              theme="dark"
+              theme="light"
               className="mb-8"
             />
 
-            <p className="text-base sm:text-lg text-[#d6d3cc] font-light leading-relaxed mb-8 bg-[#101012]/72 backdrop-blur-[3px] border border-white/10 rounded-xl p-4 -mx-4">
+            <p className="text-base sm:text-lg text-[#3a3a3a] font-light leading-relaxed mb-8 bg-[#F6F6F6]/85 backdrop-blur-[2px] rounded-xl p-3 -mx-3">
               alicari labs reúne los desarrollos propios que construyo como{' '}
-              <strong className="font-medium text-[#f6f6f6]">AI Software Engineer</strong>, respaldado
+              <strong className="font-medium text-[#010101]">AI Software Engineer</strong>, respaldado
               por mi base en{' '}
-              <strong className="font-medium text-[#f6f6f6]">Diseño Multimedia y UX/UI</strong>. Cada
+              <strong className="font-medium text-[#010101]">Diseño Multimedia y UX/UI</strong>. Cada
               plataforma nace de un problema operativo concreto y se resuelve combinando arquitectura
               de producto, automatización e interfaces claras sin fricción.
             </p>
 
-            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 gap-x-5 pt-5 border-t border-white/15 bg-[#101012]/68 backdrop-blur-[3px] border border-white/10 rounded-xl p-4 -mx-4">
+            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 gap-x-5 pt-5 border-t border-[#dedbd3] bg-[#F6F6F6]/85 backdrop-blur-[2px] rounded-xl p-3 -mx-3">
               <div>
-                <dt className="text-[10px] uppercase tracking-[0.12em] text-[#9e9b93] mb-1">Perfil</dt>
-                <dd className="text-xs sm:text-sm font-medium text-[#f6f6f6] m-0">AI Engineer + UX/UI</dd>
+                <dt className="text-[10px] uppercase tracking-[0.12em] text-[#78756e] mb-1">Perfil</dt>
+                <dd className="text-xs sm:text-sm font-medium text-[#010101] m-0">AI Engineer + UX/UI</dd>
               </div>
               <div>
-                <dt className="text-[10px] uppercase tracking-[0.12em] text-[#9e9b93] mb-1">Foco</dt>
-                <dd className="text-xs sm:text-sm font-medium text-[#f6f6f6] m-0">Desarrollos & IA</dd>
+                <dt className="text-[10px] uppercase tracking-[0.12em] text-[#78756e] mb-1">Foco</dt>
+                <dd className="text-xs sm:text-sm font-medium text-[#010101] m-0">Desarrollos & IA</dd>
               </div>
               <div>
-                <dt className="text-[10px] uppercase tracking-[0.12em] text-[#9e9b93] mb-1">Desarrollos</dt>
-                <dd className="text-xs sm:text-sm font-medium text-[#f6f6f6] m-0">3 en producción</dd>
+                <dt className="text-[10px] uppercase tracking-[0.12em] text-[#78756e] mb-1">Desarrollos</dt>
+                <dd className="text-xs sm:text-sm font-medium text-[#010101] m-0">3 en producción</dd>
               </div>
               <div>
-                <dt className="text-[10px] uppercase tracking-[0.12em] text-[#9e9b93] mb-1">Criterio</dt>
-                <dd className="text-xs sm:text-sm font-medium text-[#f6f6f6] m-0">Producto & UX</dd>
+                <dt className="text-[10px] uppercase tracking-[0.12em] text-[#78756e] mb-1">Criterio</dt>
+                <dd className="text-xs sm:text-sm font-medium text-[#010101] m-0">Producto & UX</dd>
               </div>
             </dl>
           </div>
