@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -178,6 +178,34 @@ export const LAB_SYSTEMS: LabSystem[] = [
 
 export const LabsApp: React.FC = () => {
   const [selectedSystem, setSelectedSystem] = useState<LabSystem | null>(null);
+  const [revealedKeys, setRevealedKeys] = useState<Record<string, boolean>>({});
+  const cardRefs = useRef<Record<string, HTMLElement | null>>({});
+
+  useEffect(() => {
+    const entries = Object.entries(cardRefs.current).filter(
+      (pair): pair is [string, HTMLElement] => Boolean(pair[1])
+    );
+    if (!entries.length) return;
+
+    const observer = new IntersectionObserver(
+      (obsEntries) => {
+        obsEntries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const key = (entry.target as HTMLElement).dataset.revealKey;
+          if (!key) return;
+          setRevealedKeys((prev) => (prev[key] ? prev : { ...prev, [key]: true }));
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+    );
+
+    entries.forEach(([, el]) => observer.observe(el));
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     if (!selectedSystem) return;
@@ -249,12 +277,22 @@ export const LabsApp: React.FC = () => {
           </div>
         </header>
 
-        {/* ── Systems Showcase (High-Contrast Frosted Editorial Cards) ── */}
+        {/* ── Systems Showcase (Solid White Cards Entering from Left) ─── */}
         <section
           aria-label="Desarrollos en alicari labs"
           className="py-24 md:py-32 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto"
         >
-          <div className="max-w-xl lg:max-w-[580px] mb-20 md:mb-24 bg-[#F6F6F6]/94 backdrop-blur-md border border-[#dedbd3] rounded-2xl p-5 sm:p-6 shadow-[0_12px_36px_rgba(0,0,0,0.12)]">
+          <div
+            ref={(el) => {
+              cardRefs.current['section-intro'] = el;
+            }}
+            data-reveal-key="section-intro"
+            className={`max-w-xl lg:max-w-[580px] mb-20 md:mb-24 bg-white border border-[#e5e2dc] rounded-2xl p-5 sm:p-6 shadow-[0_16px_44px_rgba(0,0,0,0.14)] transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+              revealedKeys['section-intro']
+                ? 'opacity-100 translate-x-0'
+                : 'opacity-0 -translate-x-10'
+            }`}
+          >
             <p className="text-[11px] uppercase tracking-[0.16em] text-[#6e6b64] m-0 mb-2">
               01 — 03 · Desarrollos Propios
             </p>
@@ -267,11 +305,22 @@ export const LabsApp: React.FC = () => {
           </div>
 
           <div className="space-y-28 md:space-y-40 max-w-xl lg:max-w-[580px]">
-            {LAB_SYSTEMS.map((system) => (
-              <article
-                key={system.id}
-                className="bg-[#F6F6F6]/94 hover:bg-white/98 backdrop-blur-md rounded-2xl border border-[#dedbd3] hover:border-[#cfccc4] p-6 sm:p-7 transition-all duration-300 shadow-[0_14px_40px_rgba(0,0,0,0.12)] hover:shadow-[0_18px_48px_rgba(0,0,0,0.16)]"
-              >
+            {LAB_SYSTEMS.map((system) => {
+              const isRevealed = Boolean(revealedKeys[system.id]);
+              return (
+                <article
+                  key={system.id}
+                  ref={(el) => {
+                    cardRefs.current[system.id] = el;
+                  }}
+                  data-reveal-key={system.id}
+                  data-labs-card="true"
+                  className={`bg-white rounded-2xl border border-[#e5e2dc] hover:border-[#cfccc4] p-6 sm:p-7 transition-[transform,opacity,box-shadow,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform shadow-[0_18px_50px_rgba(0,0,0,0.16)] hover:shadow-[0_24px_60px_rgba(0,0,0,0.22)] ${
+                    isRevealed
+                      ? 'opacity-100 translate-x-0'
+                      : 'opacity-0 -translate-x-12'
+                  }`}
+                >
                 {/* Top Bar: Official Logo + Index */}
                 <div className="flex items-center justify-between gap-4 pb-5 mb-5 border-b border-[#e5e2dc]">
                   <div className="flex items-center gap-3.5 min-w-0">
@@ -328,7 +377,7 @@ export const LabsApp: React.FC = () => {
                   {system.highlights.map((item) => (
                     <div
                       key={item.label}
-                      className="px-2.5 py-2 rounded-lg bg-white/75 border border-[#e6e4de]"
+                      className="px-2.5 py-2 rounded-lg bg-[#F6F6F6] border border-[#e6e4de]"
                     >
                       <div className="text-xs sm:text-sm font-medium text-[#010101] truncate">
                         {item.value}
@@ -367,30 +416,42 @@ export const LabsApp: React.FC = () => {
                     <span>Detalle</span>
                   </button>
                 </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         </section>
 
-        {/* ── Closing Lead-Conversion Section (Left-Anchored Asymmetry) ── */}
+        {/* ── Closing Lead-Conversion Card (High-Impact Black + Red Accent) ── */}
         <section
           aria-labelledby="labs-closing-heading"
           className="mt-28 md:mt-40 py-24 pb-28 md:py-36 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto"
         >
-          <div className="max-w-xl bg-[#F6F6F6]/85 backdrop-blur-[2px] border-t border-[#dedbd3] pt-8 sm:pt-10 pb-4 pr-2 sm:pr-6">
-            <p className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.14em] text-[#78756e] uppercase m-0 mb-4">
+          <div
+            ref={(el) => {
+              cardRefs.current['closing-cta'] = el;
+            }}
+            data-reveal-key="closing-cta"
+            data-labs-cta-card="true"
+            className={`max-w-xl bg-[#111113] text-white border border-white/10 border-t-2 border-t-[#CC0000] rounded-2xl p-8 sm:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.26)] transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+              revealedKeys['closing-cta']
+                ? 'opacity-100 translate-x-0'
+                : 'opacity-0 -translate-x-12'
+            }`}
+          >
+            <p className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.14em] text-[#c8c5be] uppercase m-0 mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-[#CC0000]" aria-hidden="true" />
               <span>PROYECTOS A MEDIDA · DE LA IDEA A PRODUCCIÓN</span>
             </p>
 
             <h2
               id="labs-closing-heading"
-              className="text-2xl sm:text-4xl font-medium tracking-[-0.025em] text-[#1C1C1C] leading-[1.12] m-0 mb-5"
+              className="text-2xl sm:text-4xl font-medium tracking-[-0.025em] text-white leading-[1.12] m-0 mb-5"
             >
               ¿Tenés una idea o un proceso que necesita convertirse en sistema?
             </h2>
 
-            <p className="text-sm sm:text-base text-[#4a4a4a] font-light leading-relaxed m-0 mb-8">
+            <p className="text-sm sm:text-base text-[#d6d3cc] font-light leading-relaxed m-0 mb-8">
               Combino criterio de Diseño Multimedia y UX/UI con ingeniería de software asistida por
               IA para analizar factibilidad, estructurar la arquitectura y llevar productos digitales
               reales a producción de punta a punta.
@@ -405,7 +466,7 @@ export const LabsApp: React.FC = () => {
                   trigger.click();
                 }
               }}
-              className="inline-flex items-center gap-2.5 min-h-[48px] px-6 py-3 rounded-lg bg-[#1C1C1C] hover:bg-[#CC0000] text-white text-xs sm:text-sm font-medium tracking-[0.06em] no-underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CC0000] focus-visible:ring-offset-2"
+              className="inline-flex items-center gap-2.5 min-h-[48px] px-6 py-3 rounded-lg bg-[#CC0000] hover:bg-white text-white hover:text-[#010101] text-xs sm:text-sm font-medium tracking-[0.06em] no-underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#111113]"
             >
               <span>Conversemos sobre tu proyecto</span>
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
