@@ -8,6 +8,7 @@ module.exports = {
     "./labs.html",
     "./src/**/*.{js,ts,jsx,tsx}",
     "./test2027/**/*.{html,js,ts,jsx,tsx}",
+    "./labs2027/**/*.{html,js,ts,jsx,tsx}",
   ],
   corePlugins: {
     preflight: false,

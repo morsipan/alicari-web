@@ -581,7 +581,7 @@ export function App() {
                 Sistemas web diseñados y construidos de punta a punta: arquitectura de producto, automatización y experiencia de usuario.
               </p>
               <a
-                href="/labs"
+                href="/labs2027/"
                 className="btn-press h-10 px-4 rounded-[8px] bg-[#1f1b16] hover:bg-[#352f28] text-[#fdfbf7] text-[14px] font-medium no-underline inline-flex items-center gap-2"
               >
                 <span>Explorar Alicari Labs</span>

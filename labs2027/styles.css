@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Sage-paper neutral ramp matched to /videos/labs-bg.mp4 (#eaebe4) */
+  --bg-page: #eaebe4;
+  --bg-card: #fdfdf9;
+  --bg-raised: #e1e3da;
+  --hairline: rgba(27, 28, 25, 0.1);
+  --hairline-strong: rgba(27, 28, 25, 0.18);
+
+  --text-primary: #1b1c19;
+  --text-secondary: #54564f;
+  --text-muted: #6c6e66;
+
+  /* Dark surface ramp (CTA panel, footer) */
+  --dark-bg: #161714;
+  --dark-surface: #1d1e1a;
+  --dark-raised: #272924;
+  --dark-hairline: rgba(238, 239, 232, 0.1);
+  --dark-text-primary: #eeefe8;
+  --dark-text-secondary: #a8aaa1;
+  --dark-text-muted: #868880;
+
+  /* Brand accent */
+  --accent: #cc0000;
+  --accent-hover: #a80000;
+  --accent-ink: #a80000;
+
+  /* Semantic */
+  --semantic-positive: #16a34a;
+  --semantic-negative: #dc2626;
+
+  /* Typography */
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Motion — single ease-out curve */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-medium: 200ms;
+  --dur-enter: 380ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.font-mono-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@keyframes unslopEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.enter-rise {
+  animation: unslopEnter var(--dur-enter) var(--ease-out) both;
+}
+
+.enter-delay-1 {
+  animation-delay: 50ms;
+}
+
+.enter-delay-2 {
+  animation-delay: 100ms;
+}
+
+.enter-delay-3 {
+  animation-delay: 150ms;
+}
+
+.btn-press {
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.btn-press:active {
+  transform: scale(0.98);
+}
+
+/* Scroll reveal for scrollytelling cards: vertical 8px rise only */
+.story-card {
+  transition:
+    opacity var(--dur-enter) var(--ease-out),
+    transform var(--dur-enter) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.story-card-hidden {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.story-card-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter-rise,
+  .story-card {
+    animation: none;
+    transition: none;
+  }
+  .story-card-hidden {
+    opacity: 1;
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
