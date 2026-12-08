@@ -95,6 +95,15 @@
       ]
     },
     {
+      "source": "/conoceme2027(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
       "source": "/animate(.*)",
       "headers": [
         {

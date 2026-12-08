@@ -240,7 +240,7 @@ export function App() {
               Portfolio
             </a>
             <a
-              href="/about.html"
+              href="/conoceme2027/"
               className="text-[15px] font-normal text-[#5e554a] hover:text-[#1f1b16] no-underline py-1 border-b-2 border-transparent transition-colors duration-150"
             >
               Conóceme
@@ -290,7 +290,7 @@ export function App() {
               </li>
               <li>
                 <a
-                  href="/about.html"
+                  href="/conoceme2027/"
                   className="flex items-center h-11 text-[15px] font-normal text-[#5e554a] no-underline"
                 >
                   Conóceme
@@ -790,7 +790,7 @@ export function App() {
             </li>
             <li>
               <a
-                href="/about.html"
+                href="/conoceme2027/"
                 className="text-[14px] text-[#aaa398] hover:text-[#efe9de] no-underline transition-colors duration-150"
               >
                 Conóceme

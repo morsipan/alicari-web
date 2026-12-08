@@ -9,6 +9,7 @@ module.exports = {
     "./src/**/*.{js,ts,jsx,tsx}",
     "./test2027/**/*.{html,js,ts,jsx,tsx}",
     "./labs2027/**/*.{html,js,ts,jsx,tsx}",
+    "./conoceme2027/**/*.{html,js,ts,jsx,tsx}",
   ],
   corePlugins: {
     preflight: false,

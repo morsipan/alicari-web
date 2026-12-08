@@ -58,6 +58,7 @@ export default defineConfig({
         portfolio2027b: path.resolve(__dirname, '2027b/index.html'),
         test2027: path.resolve(__dirname, 'test2027/index.html'),
         labs2027: path.resolve(__dirname, 'labs2027/index.html'),
+        conoceme2027: path.resolve(__dirname, 'conoceme2027/index.html'),
         animate: path.resolve(__dirname, 'animate/index.html'),
         parishRobertson: path.resolve(__dirname, 'ParishRobertson/index.html'),
         parishRobertsonTriptico: path.resolve(__dirname, 'ParishRobertson/triptico.html'),
